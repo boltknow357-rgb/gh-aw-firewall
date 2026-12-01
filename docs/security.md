@@ -7,8 +7,7 @@ Thanks for helping make GitHub safe for everyone.
 AWF must not expose the runner's default temporary-directory IPC to the agent.
 The Docker and gVisor Compose agent use **private, writable tmpfs filesystems**
 at `/tmp` and `/host/tmp`, with mode `1777`. Host `/tmp` is not bind-mounted.
-This keeps host CoreCLR debugger FIFOs (`clr-debug-pipe-*`) and diagnostic
-sockets (`dotnet-diagnostic-*`) outside the sandbox, including endpoints created
+This keeps host CoreCLR debugger FIFOs (`clr-debug-piputside the sandbox, including endpoints created
 **after** the agent starts. The sbx backend likewise shares `/tmp/gh-aw`, not the
 host temporary root; its guest supplies its own `/tmp`.
 
